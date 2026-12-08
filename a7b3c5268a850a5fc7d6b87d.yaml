@@ -1,1 +1,33 @@
-bWl4ZWQtcG9ydDogNzg5MAptb2RlOiBydWxlCnByb3hpZXM6CiAgLSBuYW1lOiAiVVMtTW91bnRQbGVhc2FudC1JUFB1cmU3IgogICAgdHlwZTogaHR0cAogICAgc2VydmVyOiAwNmg1MmlzM2dkbW9wZWhnbTZyc2N2bHFtYTdnM2NodHIya2J0MGZkY2J1MTc0c3Y4dnZycGQ0a3FvLmJ5LXVzLWZtdC01LWVkZ2UtNC5icmluZ3lvdXIuY29tCiAgICBwb3J0OiA3MTI1CiAgICB0bHM6IHRydWUKICAgIHNraXAtY2VydC12ZXJpZnk6IHRydWUKICAtIG5hbWU6ICJVUy0xLUhUVFBTIgogICAgdHlwZTogaHR0cAogICAgc2VydmVyOiBieS11cy1mbXQtNS1lZGdlLTQuYnJpbmd5b3VyLmNvbQogICAgcG9ydDogNzEyNQogICAgdXNlcm5hbWU6ICIwNkg1MklTM0dETU9QRUhHTTZSU0NWTFFNQTdHM0NIVFIyS0JUMEZEQ0JVMTc0U1Y4VlZSUEQ0S1FPIgogICAgcGFzc3dvcmQ6ICJ4IgogICAgdGxzOiB0cnVlCiAgICBza2lwLWNlcnQtdmVyaWZ5OiB0cnVlCiAgLSBuYW1lOiAiVVMtMS1IVFRQIgogICAgdHlwZTogaHR0cAogICAgc2VydmVyOiBieS11cy1mbXQtNS1lZGdlLTQuYnJpbmd5b3VyLmNvbQogICAgcG9ydDogNzEyNAogICAgdXNlcm5hbWU6ICIwNkg1MklTM0dETU9QRUhHTTZSU0NWTFFNQTdHM0NIVFIyS0JUMEZEQ0JVMTc0U1Y4VlZSUEQ0S1FPIgogICAgcGFzc3dvcmQ6ICJ4IgogICAgdGxzOiBmYWxzZQpwcm94eS1ncm91cHM6CiAgLSBuYW1lOiAiVVIt5a625a69IgogICAgdHlwZTogc2VsZWN0CiAgICBwcm94aWVzOgogICAgICAtICJVUy1Nb3VudFBsZWFzYW50LUlQUHVyZTciCiAgICAgIC0gIlVTLTEtSFRUUFMiCiAgICAgIC0gIlVTLTEtSFRUUCIKcnVsZXM6CiAgLSBNQVRDSCxVUi3lrrblrr0K
+mixed-port: 7890
+mode: rule
+proxies:
+  - name: "US-MountPleasant-IPPure7"
+    type: http
+    server: 06h52is3gdmopehgm6rscvlqma7g3chtr2kbt0fdcbu174sv8vvrpd4kqo.by-us-fmt-5-edge-4.bringyour.com
+    port: 7125
+    tls: true
+    skip-cert-verify: true
+  - name: "US-1-HTTPS"
+    type: http
+    server: by-us-fmt-5-edge-4.bringyour.com
+    port: 7125
+    username: "06H52IS3GDMOPEHGM6RSCVLQMA7G3CHTR2KBT0FDCBU174SV8VVRPD4KQO"
+    password: "x"
+    tls: true
+    skip-cert-verify: true
+  - name: "US-1-HTTP"
+    type: http
+    server: by-us-fmt-5-edge-4.bringyour.com
+    port: 7124
+    username: "06H52IS3GDMOPEHGM6RSCVLQMA7G3CHTR2KBT0FDCBU174SV8VVRPD4KQO"
+    password: "x"
+    tls: false
+proxy-groups:
+  - name: "UR-家宽"
+    type: select
+    proxies:
+      - "US-MountPleasant-IPPure7"
+      - "US-1-HTTPS"
+      - "US-1-HTTP"
+rules:
+  - MATCH,UR-家宽
